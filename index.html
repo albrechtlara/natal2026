@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandala do Natal 2026</title>
+<meta name="claude:search" content="Árvore de Natal interativa da Inconvencional que mostra 82 conversas sobre o Natal brasileiro como bolas penduradas. O tamanho de cada bola indica o volume de citações e a cor indica o sentimento: vermelho negativo, amarelo neutro, verde positivo. Clicar numa bola abre um painel com descrição, tensão cultural, oportunidade, risco e marcas. Funciona como uma mandala de social listening ou mapa de insights em forma de árvore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f1,#0a130f);--ink:light-dark(#11201a,#edf2ec);--mut:light-dark(#4f5d56,#a7b4ad);--line:light-dark(#d9ded6,#22322a);--card:light-dark(#ffffff,#111d17);--red:#d6333b;--yel:#f2b705;--grn:#43c463;--gold:#d8a531;--tree:light-dark(#14432f,#123b29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.b:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"intro stage" "filt stage";grid-template-rows:auto 1fr;column-gap:32px;row-gap:22px;align-items:start}
+@media(max-width:880px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "stage" "filt";row-gap:12px}}
+.intro{grid-area:intro;display:grid;gap:22px}.filt{grid-area:filt;display:grid;gap:22px}.stage{grid-area:stage}
+.brand{font-size:14px;color:var(--mut);margin:0}
+h1{font-size:clamp(34px,4.6vw,50px)}
+.lede{margin:12px 0 0;color:var(--mut);max-width:46ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats div{border-top:2px solid var(--ink);padding-top:8px}
+.stats b{display:block;font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.1;font-weight:600}
+.stats span{font-size:13px;color:var(--mut)}
+.leg{display:flex;flex-wrap:wrap;gap:8px}
+.leg button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.leg button[aria-pressed=false]{opacity:.4}
+.leg i{width:14px;height:14px;border-radius:50%;display:block}
+.lab{font-size:14px;font-weight:600;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{font-size:13px;color:var(--mut);margin:0}
+</style>
+<main class="wrap">
+<section class="intro">
+<div>
+<p class="brand">Inconvencional · presente de Natal</p>
+<h1>A Mandala do Natal, pendurada na árvore</h1>
+<p class="lede">Cada bola é uma conversa que o Brasil teve sobre o Natal entre 31 de outubro e 9 de dezembro de 2026. Quanto maior a bola, mais citações. Clique para abrir.</p>
+</div>
+<div class="stats" id="stats"></div>
+</section>
+<section class="filt">
+<div>
+<p class="lab">Sentimento</p>
+<div class="leg" id="leg">
+<button data-s="pos" aria-pressed="true"><i style="background:var(--grn)"></i>Positivo</button>
+<button data-s="neu" aria-pressed="true"><i style="background:var(--yel)"></i>Neutro</button>
+<button data-s="neg" aria-pressed="true"><i style="background:var(--red)"></i>Negativo</button>
+</div>
+</div>
+<div>
+<p class="lab">Território</p>
+<div class="chips" id="chips"></div>
+</div>
+<p class="hint">Toque numa cor ou num território para acender só essas bolas.</p>
+</section>
+
+<style>
+.stage{position:relative}
+#tree{width:100%;height:auto;display:block;max-height:calc(100vh - 40px);margin:0 auto}
+@media(max-width:880px){#tree{max-height:none}}
+.b{cursor:pointer;transition:opacity .25s}
+.b .in{transform-box:fill-box;transform-origin:center;transition:transform .18s}
+.b:hover .in,.b:focus-visible .in{transform:scale(1.12)}
+.b.off{opacity:.12}
+.b.new .in{animation:pop .5s backwards}
+@keyframes pop{from{transform:scale(0)}}
+.lt{animation:tw 2.4s infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+.star{transform-box:fill-box;transform-origin:center;animation:sp 6s ease-in-out infinite alternate}
+@keyframes sp{to{transform:rotate(12deg) scale(1.06)}}
+#tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;max-width:260px;box-shadow:0 6px 24px #0003;opacity:0;transition:opacity .12s;z-index:2}
+#tip b{display:block;line-height:1.3}
+#tip span{color:var(--mut);font-size:13px}
+.load{position:absolute;inset:40% 0 auto;text-align:center;color:var(--mut)}
+</style>
+<section class="stage" aria-label="Árvore de Natal com as conversas">
+<svg id="tree" viewBox="0 0 1000 1250" role="img" aria-label="Árvore de Natal: cada bola é uma conversa"></svg>
+<div id="tip"></div>
+<p class="load" id="load">Pendurando as bolas…</p>
+</section>
+</main>
+
+<style>
+.below{max-width:1240px;margin:0 auto;padding:8px 20px 56px}
+.below h2{font-size:30px;margin-bottom:16px}
+.top{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.top button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:start;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;min-height:44px}
+.top .bar{grid-column:1/-1;height:8px;border-radius:4px}
+.top small{color:var(--mut);font-size:13px;display:block}
+.more{margin-top:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;font-weight:600}
+.top em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+footer{max-width:1240px;margin:0 auto;padding:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+</style>
+<section class="below">
+<h2>As maiores bolas da árvore</h2>
+<ol class="top" id="top"></ol>
+<button class="more" id="more" aria-expanded="false">Ver todas as conversas</button>
+</section>
+<footer>Mandala do Natal 2026 · Inconvencional · Social listening em português do Brasil, 31/10 a 09/12/2026. O tamanho de cada bola é proporcional ao volume de citações da conversa no período.</footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(780px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 24px 70px #0007;--pos:light-dark(#1e8a3b,#6fe08a);--neu:light-dark(#8f6400,#f5c84a);--neg:light-dark(#b3242b,#ff7d83)}
+dialog[open]{animation:rise .32s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:#04100acc;animation:fade .3s}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@keyframes fade{from{opacity:0}}
+.mh{padding:22px 24px 18px;position:sticky;top:0;z-index:1;background:linear-gradient(color-mix(in srgb,var(--c) 16%,var(--card)),var(--card));border-bottom:1px solid var(--line)}
+.mh p{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--k)}
+.mh h2{font-size:clamp(23px,3.3vw,31px);padding-right:48px;outline:0}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--mut)}
+.meta .n{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:600;color:var(--k);line-height:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);font-weight:600}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.x{position:absolute;top:18px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.mb{padding:22px 24px 6px;display:grid;gap:18px}
+.mb>*{animation:up .45s backwards}
+.mb>*:nth-child(2){animation-delay:.05s}.mb>*:nth-child(3){animation-delay:.1s}.mb>*:nth-child(4){animation-delay:.15s}.mb>*:nth-child(5){animation-delay:.2s}.mb>*:nth-child(n+6){animation-delay:.25s}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.lead{margin:0;font-size:19px;line-height:1.45;font-weight:500}
+.rest{margin:0;font-size:16px;color:var(--ink)}
+.hl{color:var(--k);font-weight:600}
+.num{font-weight:600;background:color-mix(in srgb,var(--c) 22%,transparent);padding:0 4px;border-radius:4px}
+.box{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--t) 12%,var(--card))}
+.box h3{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--tk)}
+.box p{margin:0;font-size:15.5px}
+.ten{--t:var(--gold);--tk:var(--neu)}
+.poles{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.poles span{font-size:15.5px;font-weight:500}
+.poles+.poles,.poles+p,p+.poles{margin-top:10px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--gold) 45%,transparent)}
+.poles b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1b1404;font-size:15px}
+@media(max-width:600px){.poles{grid-template-columns:minmax(0,1fr)}.poles b{justify-self:start}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+.op{--t:var(--grn);--tk:var(--pos)}.ri{--t:var(--red);--tk:var(--neg)}.nov{--t:var(--gold);--tk:var(--neu)}
+.lvl{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;text-transform:none}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:4px;border-top:1px solid var(--line)}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts h3,.brands h3,.src h3{margin:12px 0 4px;font-size:13px;font-weight:600;color:var(--mut)}
+.facts p{margin:0;font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));font-size:13.5px}
+.src p{margin:0;font-size:13.5px;color:var(--mut)}
+.mf{display:flex;justify-content:space-between;gap:12px;padding:16px 24px 22px}
+.mf button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent}
+.mf button:hover{border-color:var(--c)}
+</style>
+<dialog id="dlg" aria-labelledby="mt">
+<div class="mh" id="mh">
+<p id="mm"></p>
+<h2 id="mt" tabindex="-1" autofocus></h2>
+<div class="meta" id="meta"></div>
+<button class="x" id="x" aria-label="Fechar">×</button>
+</div>
+<div class="mb" id="mb"></div>
+<div class="mf"><button id="prev">← Anterior</button><button id="next">Próxima →</button></div>
+</dialog>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('tree'),tip=document.getElementById('tip'),dlg=document.getElementById('dlg');
+const COL={pos:'var(--grn)',neu:'var(--yel)',neg:'var(--red)'};
+const NAME={pos:'Positivo',neu:'Neutro',neg:'Negativo'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('pt-BR');
+let D=[],order=[],cur=-1;
+const on={pos:true,neu:true,neg:true};let macro=null;
+
+// árvore: copa em três camadas, tronco, guirlanda e estrela
+const AX=500,AY=170,BY=1080,HW=430;
+function drawTree(){
+  const tiers=[[110,480,240],[330,800,375],[600,1115,495]];
+  let h=`<defs><radialGradient id="sh" cx=".32" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".22" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+  <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#0d2e20"/><stop offset=".5" stop-color="var(--tree)"/><stop offset="1" stop-color="#0b281c"/></linearGradient></defs>`;
+  h+=`<rect x="455" y="1105" width="90" height="85" rx="6" fill="#5b3a22"/><rect x="380" y="1180" width="240" height="44" rx="10" fill="var(--gold)" opacity=".9"/>`;
+  tiers.slice().reverse().forEach(([t,b,w])=>{
+    const n=7,step=2*w/n;let d=`M${AX} ${t} L${AX+w} ${b}`;
+    for(let i=0;i<n;i++){const x1=AX+w-step*i,x2=x1-step;d+=` Q${(x1+x2)/2} ${b+22} ${x2} ${b}`}
+    h+=`<path d="${d} Z" fill="url(#tg)"/>`;
+  });
+  // guirlandas com luzinhas
+  const gs=[[290],[520],[760],[985]];
+  gs.forEach(([y,w],k)=>{
+    const hw=v=>HW*(v-AY)/(BY-AY)+28,x1=AX-hw(y),x2=AX+hw(y+30),cy=y+60;
+    h+=`<path d="M${x1} ${y} Q${AX} ${cy+40} ${x2} ${y+30}" fill="none" stroke="var(--gold)" stroke-width="3" opacity=".55"/>`;
+    for(let i=1;i<10;i++){const t=i/10,x=(1-t)**2*x1+2*(1-t)*t*AX+t*t*x2,yy=(1-t)**2*y+2*(1-t)*t*(cy+40)+t*t*(y+30);
+      h+=`<circle class="lt" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="5" fill="#ffe9a8" style="animation-delay:${((i*7+k*3)%10)/5}s"/>`}
+  });
+  const st=[];for(let i=0;i<10;i++){const r=i%2?22:52,a=-Math.PI/2+i*Math.PI/5;st.push((AX+r*Math.cos(a)).toFixed(1)+','+(92+r*Math.sin(a)).toFixed(1))}
+  h+=`<polygon class="star" points="${st.join(' ')}" fill="var(--gold)" stroke="#fff3c4" stroke-width="3"/>`;
+  h+=`<g id="balls"></g>`;
+  svg.innerHTML=h;
+}
+
+// posiciona as bolas dentro do triângulo da copa, sem sobreposição
+function layout(){
+  let s=1;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const area=HW*(BY-AY),tot=D.reduce((a,d)=>a+d.cit,0);
+  const k=Math.sqrt(area*.46/(Math.PI*tot));
+  D.forEach(d=>d.r=Math.max(9,k*Math.sqrt(d.cit)));
+  const f=Math.sqrt(1+(HW/(BY-AY))**2);
+  const clamp=d=>{
+    d.y=Math.min(BY-d.r,Math.max(AY+d.r*f+d.r,d.y));
+    const lim=Math.max(0,HW*(d.y-AY)/(BY-AY)-d.r*f);
+    d.x=Math.min(AX+lim,Math.max(AX-lim,d.x));
+  };
+  const placed=[],rmax=Math.max(...D.map(d=>d.r));
+  [...D].sort((a,b)=>b.r-a.r).forEach(d=>{
+    let best=null,bs=1e9;
+    for(let t=0;t<500;t++){
+      const y=AY+(BY-AY)*Math.sqrt(rnd()**(1-.8*d.r/rmax)),hw=HW*(y-AY)/(BY-AY),c={x:AX+(rnd()*2-1)*hw,y,r:d.r};clamp(c);
+      let o=0;for(const p of placed){const dd=Math.hypot(p.x-c.x,p.y-c.y),m=p.r+c.r+3-dd;if(m>0)o+=m}
+      const big=d.r/rmax>.55;
+      if(big)o=o*10+(BY-c.y)*.3;
+      if(o<bs){bs=o;best=c;if(!big&&o===0)break}
+    }
+    d.x=best.x;d.y=best.y;placed.push(d);
+  });
+  for(let it=0;it<500;it++){
+    for(let i=0;i<D.length;i++)for(let j=i+1;j<D.length;j++){
+      const a=D[i],b=D[j],dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy)||.01,m=a.r+b.r+3-dd;
+      if(m>0){const ux=dx/dd,uy=dy/dd,wa=b.r/(a.r+b.r),wb=a.r/(a.r+b.r);a.x-=ux*m*wa;a.y-=uy*m*wa;b.x+=ux*m*wb;b.y+=uy*m*wb}
+    }
+    D.forEach(clamp);
+  }
+}
+
+function drawBalls(){
+  const g=document.getElementById('balls');
+  g.innerHTML=[...D].sort((a,b)=>a.y-b.y).map((d,i)=>{
+    const cw=Math.max(6,d.r*.42);
+    return `<g class="b new" tabindex="0" role="button" data-id="${d.id}" aria-label="${esc(d.sub)}, ${fmt(d.cit)} citações, ${NAME[d.s]}" transform="translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})">
+    <g class="in" style="animation-delay:${(i*18)}ms"><line x1="0" y1="${-d.r-7}" x2="0" y2="${-d.r-16}" stroke="var(--gold)" stroke-width="1.5" opacity=".8"/>
+    <rect x="${-cw/2}" y="${-d.r-8}" width="${cw}" height="9" rx="2" fill="var(--gold)"/>
+    <circle r="${d.r.toFixed(1)}" fill="${COL[d.s]}" stroke="#ffffffaa" stroke-width="1.5"/>
+    <circle r="${d.r.toFixed(1)}" fill="url(#sh)"/></g></g>`}).join('');
+}
+
+function stats(){
+  const tot=D.reduce((a,d)=>a+d.cit,0),pos=D.filter(d=>d.s==='pos').reduce((a,d)=>a+d.cit,0);
+  const m=new Set(D.map(d=>d.macro)).size;
+  document.getElementById('stats').innerHTML=[[D.length,'conversas'],[m,'territórios'],[Math.round(pos/tot*100)+'%','das citações positivas']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+}
+
+function chips(){
+  const ms=[...new Set(D.map(d=>d.macro))];
+  document.getElementById('chips').innerHTML=`<button data-m="" aria-pressed="true">Todos</button>`+ms.map(m=>`<button data-m="${esc(m)}" aria-pressed="false">${esc(m)}</button>`).join('');
+}
+
+let all=false;
+function top10(){
+  const s=[...D].sort((a,b)=>b.cit-a.cit),t=all?s:s.slice(0,10),mx=s[0].cit;
+  document.getElementById('top').innerHTML=t.map(d=>`<li><button data-id="${d.id}"><span>${esc(d.sub)}<small>${esc(d.macro)}</small></span><em>${fmt(d.cit)}</em><span class="bar" style="width:${(d.cit/mx*100).toFixed(1)}%;background:${COL[d.s]}"></span></button></li>`).join('');
+}
+
+function apply(){
+  document.querySelectorAll('.b').forEach(el=>{const d=D[el.dataset.id];el.classList.toggle('off',!(on[d.s]&&(!macro||d.macro===macro)))});
+}
+
+const KC={pos:'var(--pos)',neu:'var(--neu)',neg:'var(--neg)'};
+// destaca termos entre aspas, números, porcentagens, valores e datas
+function hl(t){
+  const re=/'([^']{2,90})'|"([^"]{2,90})"|(R\$\s?\d[\d.,]*|\d+[\d.,]*\s?%|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|\b(?:19|20)\d{2}\b)/g;
+  let o='',last=0,m;t=String(t??'');
+  while((m=re.exec(t))){o+=esc(t.slice(last,m.index));o+=m[3]?`<span class="num">${esc(m[3])}</span>`:`<span class="hl">“${esc(m[1]||m[2])}”</span>`;last=re.lastIndex}
+  return o+esc(t.slice(last));
+}
+const cap=t=>{t=String(t??'').trim();return t.charAt(0).toUpperCase()+t.slice(1)};
+function open(id){
+  const d=D[id];cur=order.indexOf(id);
+  dlg.style.setProperty('--c',COL[d.s]);dlg.style.setProperty('--k',KC[d.s]);
+  document.getElementById('mm').textContent=d.macro;
+  document.getElementById('mt').textContent=d.sub;
+  document.getElementById('meta').innerHTML=`<span><span class="n">${fmt(d.cit)}</span> citações</span><span class="pill"><i></i>${NAME[d.s]}</span>${String(d.sent).trim().toLowerCase()===NAME[d.s].toLowerCase()?'':`<span>${esc(cap(d.sent))}</span>`}`;
+  const m=String(d.desc).match(/^(.+?[.!?])\s+([\s\S]*)$/),lead=m?m[1]:d.desc,rest=m?m[2]:'';
+  const ten=String(d.tensao||'').split(/;\s*/).filter(Boolean).map(c=>{const p=c.split(/\s+versus\s+/i);return p.length===2?`<div class="poles"><span>${hl(cap(p[0]))}</span><b>×</b><span>${hl(cap(p[1]))}</span></div>`:`<p>${hl(cap(c))}</p>`}).join('');
+  const rx=String(d.risco||'').match(/^(muito alto|médio-alto|médio a alto|baixo a médio|baixo|médio|alto)\b\s*([:;,]?)\s*([\s\S]*)$/i);
+  const rm=rx?[rx[0],rx[1],(rx[2]||!rx[3])?rx[3]:d.risco]:null;
+  const lv=rm?`<span class="lvl" style="background:${/baixo/i.test(rm[1])&&!/médio/i.test(rm[1])?'var(--grn)':/médio/i.test(rm[1])&&!/alto/i.test(rm[1])?'var(--yel)':'var(--red)'};color:${/médio/i.test(rm[1])&&!/alto/i.test(rm[1])?'#1b1404':'#fff'}">${esc(rm[1].toLowerCase())}</span>`:'';
+  const brands=String(d.marcas||'').split(/,\s*(?![^()]*\))/).filter(Boolean);
+  document.getElementById('mb').innerHTML=
+   `<div><p class="lead">${hl(lead)}</p>${rest?`<p class="rest" style="margin-top:10px">${hl(rest)}</p>`:''}</div>`+
+   (d.tensao?`<div class="box ten"><h3>Tensão cultural</h3>${ten}</div>`:'')+
+   `<div class="two">${d.oport?`<div class="box op"><h3>Oportunidade estratégica</h3><p>${hl(cap(d.oport))}</p></div>`:''}${d.risco?`<div class="box ri"><h3>Risco reputacional${lv}</h3><p>${hl(cap((rm?rm[2]:d.risco)||(/baixo/i.test(rm?.[1]||'')?'Território seguro para a marca.':'Exige atenção ao tom e ao contexto.')))}</p></div>`:''}</div>`+
+   (d.novidade?`<div class="box nov"><h3>O que há de novo</h3><p>${hl(cap(d.novidade))}</p></div>`:'')+
+   `<div class="facts">${[['Tom emocional',d.tom],['Tipo de discurso',d.tipo],['Fase do mês',d.fase]].filter(f=>f[1]).map(([l,v])=>`<div><h3>${l}</h3><p>${hl(cap(v))}</p></div>`).join('')}</div>`+
+   (brands.length?`<div class="brands"><h3>Marcas associadas</h3><div class="tags">${brands.map(b=>`<span>${esc(b)}</span>`).join('')}</div></div>`:'')+
+   (d.fontes?`<div class="src"><h3>Fontes</h3><p>${esc(d.fontes)}</p></div>`:'');
+  if(!dlg.open)dlg.showModal();
+  dlg.scrollTop=0;
+}
+const step=n=>{cur=(cur+n+order.length)%order.length;open(order[cur])};
+
+svg.addEventListener('click',e=>{const b=e.target.closest('.b');if(b)open(+b.dataset.id)});
+svg.addEventListener('keydown',e=>{const b=e.target.closest('.b');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+b.dataset.id)}});
+svg.addEventListener('pointermove',e=>{
+  const b=e.target.closest('.b');if(!b){tip.style.opacity=0;return}
+  const d=D[b.dataset.id],r=svg.parentNode.getBoundingClientRect();
+  tip.innerHTML=`<b>${esc(d.sub)}</b><span>${esc(d.macro)} · ${fmt(d.cit)} citações</span>`;
+  let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+260>r.width)x=e.clientX-r.left-274;
+  tip.style.left=Math.max(0,x)+'px';tip.style.top=y+'px';tip.style.opacity=1;
+});
+svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
+document.getElementById('more').addEventListener('click',e=>{all=!all;e.target.textContent=all?'Ver só as dez maiores':'Ver todas as conversas';e.target.setAttribute('aria-expanded',all);top10()});
+document.getElementById('top').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.id)});
+document.getElementById('leg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.s]=!on[b.dataset.s];b.setAttribute('aria-pressed',on[b.dataset.s]);apply()});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;macro=b.dataset.m||null;document.querySelectorAll('#chips button').forEach(c=>c.setAttribute('aria-pressed',c===b));apply()});
+document.getElementById('x').addEventListener('click',()=>dlg.close());
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+addEventListener('claude:export',e=>e.detail.setRows('#top',[...D].sort((a,b)=>b.cit-a.cit).map(d=>({'Território':d.macro,'Conversa':d.sub,'Citações':d.cit,'Sentimento':NAME[d.s],'Descrição':d.desc,'Tensão cultural':d.tensao,'Oportunidade':d.oport,'Risco':d.risco,'Marcas':d.marcas}))));
+
+drawTree();
+fetch('data.json').then(r=>r.json()).then(rows=>{
+  D=rows;order=[...D].sort((a,b)=>b.cit-a.cit).map(d=>d.id);
+  layout();drawBalls();stats();chips();top10();
+  document.getElementById('load').remove();
+}).catch(()=>{document.getElementById('load').textContent='Não foi possível carregar as conversas.'});
+}
+</script>
+</body>
+</html>
